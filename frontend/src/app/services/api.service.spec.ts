@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ApiService } from './api.service';
+import { provideHttpClient } from '@angular/common/http';
+import { importProvidersFrom } from '@angular/core';
 
 describe('ApiService', () => {
   let service: ApiService;
@@ -9,11 +11,18 @@ describe('ApiService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [ApiService]
+      providers: [
+        ApiService,
+        provideHttpClient(),
+        importProvidersFrom(HttpClientTestingModule)
+      ]
     });
     service = TestBed.inject(ApiService);
     httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    httpMock.verify();
   });
 
   it('should fetch list', () => {
@@ -25,6 +34,5 @@ describe('ApiService', () => {
     const req = httpMock.expectOne(`${base}/todos`);
     expect(req.request.method).toBe('GET');
     req.flush(dummy);
-    httpMock.verify();
   });
 });

@@ -1,0 +1,20 @@
+<div class="todo-app">
+  <h2>Todos</h2>
+  <div>
+    <input [(ngModel)]="newTitle" placeholder="New todo" />
+    <button (click)="add()">Add</button>
+  </div>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error">{{ error }}</div>
+
+  <ul>
+    <li *ngFor="let t of todos">
+      <label>
+        <input type="checkbox" [checked]="t.completed" (change)="toggle(t)" />
+        <span [style.text-decoration]="t.completed ? 'line-through' : 'none'">{{ t.title }}</span>
+      </label>
+      <button (click)="remove(t)">Delete</button>
+    </li>
+  </ul>
+</div>
